@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulina - Pożyczki Prywatne Profesjonalne | Szybkie & Bezpieczne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --primary-blue: #1e40af;
+            --accent: #10b981;
+            --accent-light: #d1fae5;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --foreground: #1f2937;
+            --text-light: #6b7280;
+            --border: #e2e8f0;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--foreground);
+            background-color: var(--background);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--background) 0%, var(--surface) 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .contact-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e3a8a 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 50%, #f8fafc 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(30, 64, 175, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .feature-badge::before {
+            content: "✓";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #059669 100%);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .hero-image {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #3b82f6 100%);
+            border-radius: 1.5rem;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e3a8a 100%);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        /* ANIMATIONS DE VIREMENTS */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes checkmark {
+            0% {
+                stroke-dashoffset: 100;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes moneyFlow {
+            0% {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+        }
+
+        /* Transfer Animation Section */
+        .transfer-animation {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--surface) 0%, #ffffff 100%);
+        }
+
+        .transfer-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .transfer-title h2 {
+            margin-bottom: 1rem;
+        }
+
+        .transfer-demos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .transfer-card {
+            background: white;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .transfer-demo {
+            padding: 2rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        /* Transfer Flow Animation */
+        .transfer-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+            height: 100px;
+        }
+
+        .bank-account {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e3a8a 100%);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .bank-account.receiver {
+            background: linear-gradient(135deg, var(--accent) 0%, #059669 100%);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .transfer-arrow {
+            flex: 1;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent));
+            position: relative;
+            margin: 0 1rem;
+        }
+
+        .money-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--accent) 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 10%;
+            animation: slideIn 2s ease-in-out infinite;
+        }
+
+        .transfer-info {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .transfer-amount {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .transfer-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Detailed Transfer Timeline */
+        .transfer-timeline {
+            margin-top: 2rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+        }
+
+        .timeline-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--surface);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            border: 2px solid var(--border);
+            position: relative;
+        }
+
+        .timeline-item.active .timeline-icon {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .timeline-item.completed .timeline-icon {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .timeline-content h4 {
+            font-size: 0.9rem;
+            color: var(--foreground);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-content p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--surface) 0%, #ffffff 100%);
+        }
+
+        .video-section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .video-section-title h2 {
+            margin-bottom: 1rem;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #ffffff 0%, var(--surface) 100%);
+        }
+
+        .process-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .process-title h2 {
+            margin-bottom: 1rem;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.25rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent));
+            border-radius: 1.25rem 1.25rem 0 0;
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .step-number {
+            width: 3.5rem;
+            height: 3.5rem;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e3a8a 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 900;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        }
+
+        .step:nth-child(3) .step-number,
+        .step:nth-child(4) .step-number {
+            background: linear-gradient(135deg, var(--accent) 0%, #059669 100%);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .step h3 {
+            color: var(--foreground);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .step p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--surface) 0%, #ffffff 100%);
+        }
+
+        .testimonials-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .testimonials-title h2 {
+            margin-bottom: 1rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .testimonial-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent));
+        }
+
+        .testimonial-content {
+            padding: 2rem;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .testimonial-info h4 {
+            font-size: 1rem;
+            color: var(--foreground);
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .testimonial-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-rating {
+            color: #fbbf24;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* Receipts Section */
+        .receipts {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #ffffff 0%, var(--surface) 100%);
+        }
+
+        .receipts-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .receipts-title h2 {
+            margin-bottom: 1rem;
+        }
+
+        .receipts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .receipt-card {
+            background: white;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .receipt-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .receipt-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent));
+        }
+
+        .receipt-content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .receipt-content h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .receipt-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Trust Section */
+        .trust {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e3a8a 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trust::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .trust-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .trust-title h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .trust-title p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .trust-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .trust-badge:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .trust-badge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .trust-badge h4 {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .trust-badge p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Banks Section */
+        .banks {
+            padding: 4rem 0;
+            background: var(--surface);
+            text-align: center;
+        }
+
+        .banks h3 {
+            margin-bottom: 2rem;
+            color: var(--foreground);
+        }
+
+        .banks-logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .bank-logo {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #ffffff 0%, var(--surface) 100%);
+        }
+
+        .contact-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .contact-title h2 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-method {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.25rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .contact-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #059669 100%);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.75rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .contact-method h4 {
+            color: var(--foreground);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .contact-method p {
+            color: var(--text-light);
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .contact-method a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-method a:hover {
+            color: var(--accent);
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--surface) 0%, #ffffff 100%);
+        }
+
+        .faq-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .faq-title h2 {
+            margin-bottom: 1rem;
+        }
+
+        .faq-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1.5rem;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--surface);
+        }
+
+        .faq-question h4 {
+            color: var(--foreground);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--surface);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            padding: 1.5rem;
+            margin: 0;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, #1f2937 100%);
+            color: white;
+            padding: 4rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.25rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-badges {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .trust-badges {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">Paulina</div>
+                <ul class="nav-links">
+                    <li><a href="#transfers">Przelewy</a></li>
+                    <li><a href="#video">Opinie</a></li>
+                    <li><a href="#process">Proces</a></li>
+                    <li><a href="#testimonials">Klienci</a></li>
+                    <li><a href="#receipts">Dowody</a></li>
+                </ul>
+                <div class="contact-nav">
+                    <a href="https://wa.me/22965452678" class="btn btn-secondary">WhatsApp</a>
+                    <a href="#contact" class="btn btn-primary">Skontaktuj się</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Szybkie i Bezpieczne Pożyczki Prywatne</h1>
+                    <p>Uzyskaj pożyczkę w 24 godziny. Przejrzysty proces, zero ukrytych opłat, natychmiastowy transfer. Ponad 500 zadowolonych klientów.</p>
+                    
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary">Poproś teraz</a>
+                        <a href="#process" class="btn btn-secondary">Dowiedz się więcej</a>
+                    </div>
+
+                    <div class="hero-features">
+                        <div class="feature-badge">Zatwierdzenie w 24h</div>
+                        <div class="feature-badge">Zero opłat</div>
+                        <div class="feature-badge">Szybki transfer</div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    💼 Paulina<br>Profesjonalna<br>Pożyczkodawca
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Zadowolonych klientów</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2,5M+ zł</h3>
+                    <p>Całkowita kwota pożyczona</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24h</h3>
+                    <p>Czas zatwierdzenia</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Zadowolenie klientów</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transfer Animation Section -->
+    <section class="transfer-animation" id="transfers">
+        <div class="container">
+            <div class="transfer-title">
+                <h2>Przelewy w Trakcie - Animacje</h2>
+                <p>Odkryj, jak Twoje środki są transferowane w czasie rzeczywistym</p>
+            </div>
+
+            <div class="transfer-demos">
+                <!-- Demo 1: Simple Transfer -->
+                <div class="transfer-card">
+                    <div class="transfer-demo">
+                        <div class="transfer-flow">
+                            <div class="bank-account">🏦</div>
+                            <div class="transfer-arrow">
+                                <div class="money-icon">💰</div>
+                            </div>
+                            <div class="bank-account receiver">✓</div>
+                        </div>
+                        
+                        <div class="transfer-info">
+                            <div class="transfer-amount">20 000 zł</div>
+                            <div class="transfer-status">
+                                <span class="status-dot"></span>
+                                W trakcie...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo 2: Transfer Timeline -->
+                <div class="transfer-card">
+                    <div class="transfer-demo">
+                        <div class="transfer-timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-icon">✓</div>
+                                <div class="timeline-content">
+                                    <h4>Wniosek zatwierdzony</h4>
+                                    <p>2 minuty temu</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item completed">
+                                <div class="timeline-icon">✓</div>
+                                <div class="timeline-content">
+                                    <h4>Weryfikacja bankowa</h4>
+                                    <p>1 minutę temu</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item active">
+                                <div class="timeline-icon">⚡</div>
+                                <div class="timeline-content">
+                                    <h4>Transfer w trakcie</h4>
+                                    <p>Teraz...</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-icon">→</div>
+                                <div class="timeline-content">
+                                    <h4>Środki otrzymane</h4>
+                                    <p>Za 30 sekund</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo 3: Multi-Amount Transfer -->
+                <div class="transfer-card">
+                    <div class="transfer-demo">
+                        <div style="text-align: center; margin-bottom: 1.5rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📱 → 🏦</div>
+                            <div class="transfer-amount">15 000 zł</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;">
+                                Natychmiastowy transfer ELIXIR
+                            </div>
+                        </div>
+
+                        <div style="background: var(--surface); padding: 1rem; border-radius: 0.75rem; margin-top: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem;">
+                                <span>Postęp</span>
+                                <span style="color: var(--accent); font-weight: 600;">75%</span>
+                            </div>
+                            <div style="width: 100%; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
+                                <div style="width: 75%; height: 100%; background: linear-gradient(90deg, var(--accent), #059669); border-radius: 3px;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-light); text-align: center;">
+                            Pozostały czas: ~15 sekund
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section" id="video">
+        <div class="container">
+            <div class="video-section-title">
+                <h2>Rzeczywista Opinia Klienta</h2>
+                <p>Odkryj, jak pomogliśmy klientowi szybko uzyskać pożyczkę</p>
+            </div>
+            <div class="video-container">
+                <video controls width="100%" height="auto">
+                    <source src="https://your-video-url.mp4" type="video/mp4">
+                    Twoja przeglądarka nie obsługuje wideo HTML5.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="process-title">
+                <h2>Nasz Prosty Proces</h2>
+                <p>4 łatwe kroki, aby uzyskać pożyczkę</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Aplikacja</h3>
+                    <p>Skontaktuj się z nami przez WhatsApp lub e-mail ze swoimi danymi</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Zatwierdzenie</h3>
+                    <p>Sprawdzamy Twoją aplikację w mniej niż 24 godziny</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Transfer</h3>
+                    <p>Środki są przelewane bezpośrednio na Twoje konto bankowe</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Sukces!</h3>
+                    <p>Ciesz się swoją pożyczką bez stresu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="testimonials-title">
+                <h2>Nasi Zadowoleni Klienci</h2>
+                <p>Setki klientów nam zaufało</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=280&fit=crop" alt="Sarah M." class="testimonial-image">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">SM</div>
+                            <div class="testimonial-info">
+                                <h4>Sarah M.</h4>
+                                <p>Warszawa, Polska</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Otrzymałem pożyczkę 20 000 zł bez żadnych ukrytych opłat. Proces był szybki, przejrzysty i profesjonalny. Paulina jest bardzo uważna na swoich klientów. Gorąco polecam jej usługi wszystkim moim przyjaciołom i rodzinie."</p>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=280&fit=crop" alt="Jean D." class="testimonial-image">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">JD</div>
+                            <div class="testimonial-info">
+                                <h4>Jean D.</h4>
+                                <p>Kraków, Polska</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Profesjonalna i wydajna usługa. Paulina zrozumiała moje potrzeby i zaproponowała rozwiązanie dostosowane do mojej sytuacji. Pieniądze przyszły szybciej niż się spodziewałem. Bardzo zadowolony z usługi!"</p>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=280&fit=crop" alt="Maria K." class="testimonial-image">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">MK</div>
+                            <div class="testimonial-info">
+                                <h4>Maria K.</h4>
+                                <p>Gdańsk, Polska</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Bez problemów, bez komplikacji. Pieniądze dotarły na moje konto w ciągu kilku godzin. Paulina jest bardzo profesjonalna i szybko odpowiada na wszystkie pytania. Doskonała usługa!"</p>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=280&fit=crop" alt="Pierre L." class="testimonial-image">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">PL</div>
+                            <div class="testimonial-info">
+                                <h4>Pierre L.</h4>
+                                <p>Wrocław, Polska</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Paulina jest bardzo profesjonalna i niezawodna. Otrzymałem pożyczkę 15 000 zł szybciej niż się spodziewałem. Zero ukrytych opłat, wszystko było przejrzyste od samego początku. Zdecydowanie ją polecam!"</p>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Receipts Section -->
+    <section class="receipts" id="receipts">
+        <div class="container">
+            <div class="receipts-title">
+                <h2>Dowody Rzeczywistych Transferów</h2>
+                <p>Sprawdź autentyczne potwierdzenia naszych transferów bankowych</p>
+            </div>
+
+            <div class="receipts-grid">
+                <div class="receipt-card">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&h=300&fit=crop" alt="Transfer Proof 1" class="receipt-image">
+                    <div class="receipt-content">
+                        <h3>Transfer Zatwierdzony</h3>
+                        <p>Natychmiastowe potwierdzenie transferu bankowego 20 000 zł</p>
+                    </div>
+                </div>
+
+                <div class="receipt-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-adf4e565db18?w=400&h=300&fit=crop" alt="Transfer Proof 2" class="receipt-image">
+                    <div class="receipt-content">
+                        <h3>Środki Otrzymane</h3>
+                        <p>Pieniądze trafiają bezpośrednio na konto bankowe klienta</p>
+                    </div>
+                </div>
+
+                <div class="receipt-card">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop" alt="Transfer Proof 3" class="receipt-image">
+                    <div class="receipt-content">
+                        <h3>Transakcja Bezpieczna</h3>
+                        <p>Wszystkie transfery są bezpieczne i weryfikowane przez banki</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banks Section -->
+    <section class="banks">
+        <div class="container">
+            <h3>Zaufane Partnerstwa Bankowe</h3>
+            <div class="banks-logos">
+                <div class="bank-logo">SecureBank Polska</div>
+                <div class="bank-logo">PKO Bank Polski</div>
+                <div class="bank-logo">Bank Pekao</div>
+                <div class="bank-logo">ING Bank</div>
+                <div class="bank-logo">Santander Bank</div>
+                <div class="bank-logo">Alior Bank</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust">
+        <div class="container">
+            <div class="trust-title">
+                <h2>Dlaczego Nam Zaufać?</h2>
+                <p>Bezpieczeństwo, przejrzystość i profesjonalizm</p>
+            </div>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">🔒</div>
+                    <h4>Bezpieczne</h4>
+                    <p>Twoje dane są chronione standardami bankowymi</p>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">⚡</div>
+                    <h4>Szybkie</h4>
+                    <p>Zatwierdzenie w mniej niż 24 godziny</p>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">💰</div>
+                    <h4>Przejrzyste</h4>
+                    <p>Zero ukrytych opłat, wszystko jest jasne</p>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">✓</div>
+                    <h4>Zweryfikowane</h4>
+                    <p>500+ zadowolonych klientów</p>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">👤</div>
+                    <h4>Osobiste</h4>
+                    <p>Spersonalizowana i uważna usługa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="faq-title">
+                <h2>Często Zadawane Pytania</h2>
+                <p>Znajdź odpowiedzi na swoje pytania</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Jaka jest minimalna i maksymalna kwota, którą mogę pożyczyć?</h4>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Oferujemy pożyczki od 1 000 zł do 100 000 zł. Dokładna kwota zależy od Twojej sytuacji finansowej i zdolności do spłaty.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Ile czasu zajmuje uzyskanie zatwierdzenia?</h4>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Przetwarzamy wnioski w mniej niż 24 godziny. Po zatwierdzeniu środki są przelewane bezpośrednio na Twoje konto bankowe w ciągu godzin.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Czy są ukryte opłaty?</h4>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nie, absolutnie nie. Wszystkie opłaty są przejrzyste i komunikowane przed podpisaniem. Płacisz tylko uzgodnioną kwotę, nic więcej.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Jakie dokumenty muszę dostarczyć?</h4>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Będziesz potrzebować ważnego dokumentu tożsamości, dowodu zamieszkania i swoich danych bankowych. To wszystko, co potrzebne do rozpoczęcia.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Czy mogę spłacić pożyczkę przed terminem?</h4>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Tak, możesz spłacić pożyczkę w dowolnym momencie bez kar. Zachęcamy nawet do wcześniejszych spłat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-title">
+                <h2>Skontaktuj się z Nami</h2>
+                <p>Wybierz preferowany sposób komunikacji</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-method">
+                    <div class="contact-icon">📧</div>
+                    <div style="text-align: left; width: 100%;">
+                        <h4>Email</h4>
+                        <p><a href="mailto:noreply.kontakt.pl@gmail.com">noreply.kontakt.pl@gmail.com</a></p>
+                        <p style="color: #9ca3af; font-size: 0.85rem;">Odpowiedź w 2 godziny</p>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="contact-icon">💬</div>
+                    <div style="text-align: left; width: 100%;">
+                        <h4>WhatsApp</h4>
+                        <p><a href="https://wa.me/22965452678">+229 65 45 26 78</a></p>
+                        <p><a href="https://wa.me/22965455185">+229 65 45 51 85</a></p>
+                        <p style="color: #9ca3af; font-size: 0.85rem;">Dostępne 24/7</p>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="contact-icon">📞</div>
+                    <div style="text-align: left; width: 100%;">
+                        <h4>Telefon</h4>
+                        <p><a href="tel:+22965452678">+229 65 45 26 78</a></p>
+                        <p><a href="tel:+22965455185">+229 65 45 51 85</a></p>
+                        <p style="color: #9ca3af; font-size: 0.85rem;">Pn-Nd: 08:00-20:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Paulina</h4>
+                    <p>Szybkie i przejrzyste pożyczki prywatne</p>
+                    <p>Twój zaufany partner finansowy od 2020 roku</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Usługi</h4>
+                    <a href="#transfers">Przelewy</a>
+                    <a href="#process">Proces</a>
+                    <a href="#testimonials">Opinie</a>
+                    <a href="#receipts">Dowody</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <a href="mailto:noreply.kontakt.pl@gmail.com">Email</a>
+                    <a href="https://wa.me/22965452678">WhatsApp 1</a>
+                    <a href="https://wa.me/22965455185">WhatsApp 2</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Prawne</h4>
+                    <a href="#">Warunki użytkowania</a>
+                    <a href="#">Polityka prywatności</a>
+                    <a href="#">Informacje prawne</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Paulina - Pożyczki Prywatne. Wszelkie prawa zastrzeżone. | Profesjonalne & Bezpieczne</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const item = this.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Animation ao scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.step, .testimonial-card, .receipt-card, .trust-badge, .contact-method, .transfer-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
